@@ -273,6 +273,37 @@ Antigravity can use their computer's screen and see the images people send, as o
 counts against your Google plan, and Rakazo shows no cost for these runs. Your use is covered by
 [Google's Antigravity terms](https://antigravity.google/terms).
 
+## Devin CLI
+
+A server that only you use can run its bots through Cognition's official Devin CLI (`devin`), so a
+Devin plan works for your bots. For each turn Rakazo starts `devin acp` on the server and talks to
+it over the Agent Client Protocol, as described for [OpenCode](#opencode-cli): the CLI runs the
+bot's turn with Rakazo's tools and approvals, and Rakazo keeps the chat and memory.
+
+Each turn gets a config folder of Rakazo's own (`XDG_CONFIG_HOME`), so your Devin rules, MCP
+servers and permissions stay out of the bot's turns. In it, Rakazo denies all of Devin's built-in
+tools (`read`, `edit`, `grep`, `glob`, `exec`), allows only Rakazo's tool server, and writes the
+bot's instructions to `AGENTS.md`. Devin still lists its built-in tools to the model and keeps its
+own system prompt, adding the bot's instructions after it; a turn in which it tries a built-in tool
+is stopped. Rakazo never reads or refreshes your Devin sign-in.
+
+What it needs:
+
+- The API and worker running from a source checkout on your own computer, as the same OS user as
+  the CLI. As with OpenCode, this is only for your own machine.
+- `devin` on that user's `PATH`, signed in once in a terminal as that user with
+  `devin auth login`. Rakazo leaves the sign-in in `~/.local/share/devin` where the CLI keeps it.
+- One account on the server, as with the other CLI routes.
+
+```env
+PI_DEFAULT_PROVIDER=devin-cli
+PI_DEFAULT_CREDENTIALS=host
+PI_DEFAULT_MODEL=<a model `devin models` lists, e.g. swe-2-1-medium>
+```
+
+Usage counts against your Devin plan, and Rakazo shows no cost for these runs. Your use is covered
+by Cognition's terms for Devin.
+
 ## Ollama Cloud
 
 In **Settings → Models**, choose **Ollama Cloud**, paste an API key from ollama.com, then choose a model from the list that loads. This uses an OpenAI-compatible connection with no environment configuration, and stays available when `RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC=0`. `RAKAZO_MODEL_PROVIDER_ALLOWLIST` without `ollama-cloud` removes the preset, and with `RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC=0` its host exemption too; see [Limiting model providers](#limiting-model-providers).
