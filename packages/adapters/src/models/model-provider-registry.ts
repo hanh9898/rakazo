@@ -12,6 +12,10 @@ import {
   ANTIGRAVITY_CLI_PROVIDER_ID,
 } from "../providers/agent-cli/antigravity/provider-id.js";
 import {
+  DEVIN_CLI_CREDENTIAL_SOURCE,
+  DEVIN_CLI_PROVIDER_ID,
+} from "../providers/agent-cli/devin/provider-id.js";
+import {
   OPENCODE_CLI_CREDENTIAL_SOURCE,
   OPENCODE_CLI_PROVIDER_ID,
 } from "../providers/agent-cli/opencode/provider-id.js";
@@ -237,6 +241,9 @@ export const modelProviders = {
   },
   [ANTIGRAVITY_CLI_PROVIDER_ID]: {
     hostCredentials: { source: ANTIGRAVITY_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
+  },
+  [DEVIN_CLI_PROVIDER_ID]: {
+    hostCredentials: { source: DEVIN_CLI_CREDENTIAL_SOURCE, resolvedAtRequest: true },
   },
 } satisfies Record<string, ModelProviderDefinition>;
 

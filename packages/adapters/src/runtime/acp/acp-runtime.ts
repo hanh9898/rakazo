@@ -331,6 +331,7 @@ async function runAcpTurn(
           return;
         case "tool_call":
         case "tool_call_update": {
+          if (descriptor.ignoresToolCall?.(update, ACP_TOOL_SERVER)) return;
           const name = descriptor.reportedToolName
             ? descriptor.reportedToolName(update)
             : typeof update.name === "string"
@@ -365,6 +366,7 @@ async function runAcpTurn(
       files,
       instructions: request.instructions || fallbackSystemPrompt(false),
       toolServer: ACP_TOOL_SERVER,
+      ...(toolServer ? { toolServerEntry: toolServer.entry } : {}),
       env: cliEnv(process.env),
     });
     signal.throwIfAborted();

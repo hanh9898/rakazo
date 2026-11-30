@@ -1,3 +1,11 @@
+/** The MCP server entry for the turn's tool server, as the runtime hands it to the CLI. */
+export interface AcpToolServerEntry {
+  type: "http";
+  name: string;
+  url: string;
+  headers: Array<{ name: string; value: string }>;
+}
+
 /**
  * An agent CLI that runs a bot over the Agent Client Protocol. Each provider describes its own CLI
  * here; the ACP runtime is the same for all of them.
@@ -27,6 +35,11 @@ export interface AcpAgentDescriptor {
     files: string;
     instructions: string;
     toolServer: string;
+    /**
+     * The tool server's entry, for a CLI that reads MCP servers from its own config rather than
+     * from `session/new`. Undefined when the turn serves no tools.
+     */
+    toolServerEntry?: AcpToolServerEntry;
     env: Record<string, string>;
   }): Promise<{ args: string[]; env: Record<string, string> }>;
   /**
@@ -41,6 +54,11 @@ export interface AcpAgentDescriptor {
    * other than the protocol's `name` field. Undefined when the update names no tool.
    */
   reportedToolName?(update: Record<string, unknown>): string | undefined;
+  /**
+   * Whether a call the CLI reports is its own harmless bookkeeping about the tool server (such as
+   * listing the server's tools) rather than one of its own tools, so the turn goes on.
+   */
+  ignoresToolCall?(update: Record<string, unknown>, toolServer: string): boolean;
   /**
    * Whether an error answering a resume means the CLI has no such session, where it says so in a
    * way other than the protocol's invalid-params answer.
